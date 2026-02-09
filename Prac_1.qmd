@@ -3,23 +3,25 @@ title: "Prac_1"
 format: html
 ---
 
-## Quarto
+### Question 1
 
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
-
-## Running Code
-
-When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+Find all rows in “airquality” that have missing values. Note that the `airquality` dataset in `R` is always available (just type `airquality` in the console to see it).
 
 ```{r}
-1 + 1
+aq <- airquality 
+
+nll_rows <- c()  # create an empty vector
+
+for (row in 1:nrow(aq)){  # loop through all the rows and columns and put any rows with null values in nll_rows vector
+  for (col in 1:ncol(aq)){
+    if (is.na(aq[row,col])){
+      nll_rows <- c(nll_rows, row)
+      break
+    }
+  }
+}
+
+print(nll_rows)
 ```
 
-You can add options to executable code like this
-
-```{r}
-#| echo: false
-2 * 2
-```
-
-The `echo: false` option disables the printing of code (only output is displayed).
+### 
