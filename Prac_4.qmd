@@ -31,4 +31,27 @@ dist_tb1 <- flights |>
 dist_tb1
 ```
 
+### Question 3
+
+Explain why the standard deviation is `NA` for one carrier, and why it is `0` for others. Demonstrate your answer using code.
+
+```{r}
+flights |> filter (carrier == "YV", month == 1) |> 
+  select(carrier, distance) 
+
+flights |> filter (carrier == "F9", month == 1) |> 
+  select(carrier, distance) 
+
+flights |> filter (carrier == "AS", month == 1) |> 
+  select(carrier, distance) 
+
+flights |> filter (carrier == "HA", month == 1) |> 
+  select(carrier, distance)  
+
+flights |> filter (carrier == "OO", month == 1) |> 
+  select(carrier, distance)
+```
+
+As seen in the tables below, the carrier standard deviations that are 0 have all entries equal to each other. And the carries standard deviation that is NA has only one entry.
+
 ### 
