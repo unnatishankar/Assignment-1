@@ -70,4 +70,13 @@ dep_del_df <- flights |>
 dep_del_df
 ```
 
-### 
+### Question 5
+
+```{r}
+propo <- flights |>
+  filter(!is.na(dep_delay), !is.na(arr_delay)) |>
+  summarise (
+    proportion = mean(dep_delay > 0 & arr_delay <= 0)
+  )
+propo 
+```
