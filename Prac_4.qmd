@@ -10,5 +10,9 @@ Display the `flights` dataset in an alternative format to simply printing it (i.
 ```{r}
 library(nycflights13)
 library ("tibble")
+library (dplyr)
+library(tidyr)
 str(flights)
 ```
+
+### 
