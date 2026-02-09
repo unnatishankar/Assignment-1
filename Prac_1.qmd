@@ -46,4 +46,15 @@ min(aq$Ozone, na.rm = TRUE)
 max(aq$Ozone, na.rm = TRUE)
 ```
 
+### Question 3
+
+Find the beta estimates
+
+```{r}
+y <- cars$dist 
+x <- cbind(1, cars$speed)  
+b_hat <- solve(t(x) %*% x) %*% t(x) %*% y
+b_hat
+```
+
 ### 
