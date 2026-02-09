@@ -15,4 +15,20 @@ library(tidyr)
 str(flights)
 ```
 
+### Question 2
+
+Rewriting the code:
+
+```{r}
+dist_tb1 <- flights |>    
+  filter(month == 1) |>   
+  group_by(carrier) |>   
+  summarise(     
+    mean_distance = mean(distance),
+    sd_distance = sd(distance)  
+  ) |>   
+  arrange(mean_distance)  
+dist_tb1
+```
+
 ### 
