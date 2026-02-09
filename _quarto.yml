@@ -1,5 +1,20 @@
 project:
-  title: "Assignment 1"
+  type: website
+  title: Assignment 1
+  output-dir: _site
 
-editor: visual
+website: 
+  navbar: 
+    left: 
+      - href: index.qmd
+        text: Prac 1
+      - href: Prac_3.qmd
+        text: Prac 3 Question 4 & 5
+      - href: Prac_4.qmd
+        text: Prac_4
+ 
+ 
+ 
+ 
+ 
 

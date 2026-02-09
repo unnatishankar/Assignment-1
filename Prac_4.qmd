@@ -250,7 +250,7 @@ data |> select(where(is.character)) |>
 
 There seems to be a typo in:
 
-1.   disease_status with two entries "Healthy" and "healthy" representing the same thing.
+1.  disease_status with two entries "Healthy" and "healthy" representing the same thing.
 2.  gender with "femal"
 
 There are missing values in:
