@@ -24,4 +24,26 @@ for (row in 1:nrow(aq)){  # loop through all the rows and columns and put any ro
 print(nll_rows)
 ```
 
+### Question 2
+
+Find mean, sd, min, max for each of temperature and ozone level.
+
+Temperature:
+
+```{r}
+mean(aq$Temp) 
+sd(aq$Temp)
+min(aq$Temp)
+max(aq$Temp)
+```
+
+Ozone layer:
+
+```{r}
+mean(aq$Ozone, na.rm = TRUE) 
+sd(aq$Ozone, na.rm = TRUE) 
+min(aq$Ozone, na.rm = TRUE)
+max(aq$Ozone, na.rm = TRUE)
+```
+
 ### 
