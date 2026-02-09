@@ -57,4 +57,13 @@ b_hat <- solve(t(x) %*% x) %*% t(x) %*% y
 b_hat
 ```
 
-### 
+### Question 4
+
+Check that you get the same estimates as when fitting the linear regression model using lm() in R.
+
+```{r}
+model <- lm(dist ~ speed, data = cars)
+model$coefficients
+```
+
+You can see that the estimates above are the same found in question 3
