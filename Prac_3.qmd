@@ -37,7 +37,8 @@ y <- sort(rnorm(1000)) # create a similar vector using a normal distribution
 # plot the two sorted vectors against each other, should be a straight line theoretically
 plot(y, x, pch = 20, cex = 0.4, 
      xlab = "Standard Normal values",
-     ylab = "t-distribution values")
+     ylab = "t-distribution values",
+     ylim = c(-1000, 500))
 
 # simulate 1000 cases of the normal distribution vector 
 simulation <- matrix(0, nrow = 1000, ncol = 1000)
@@ -53,4 +54,9 @@ upper <- apply(simulation, 1, quantile, probs = 0.975)
 abline(0,1, col = 'red', lwd = 2)
 lines(y, lower, col = "blue")
 lines(y, upper, col = "blue")
+
+
+# It looks very wrong btw
 ```
+
+Since there are points above and below the blue, they are outside the 95% band. So we can not conclude that the values from the t-distribution come from a normal distribution (at a 5% significance level??)
