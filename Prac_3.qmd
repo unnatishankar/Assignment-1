@@ -1,0 +1,56 @@
+---
+title: "Day 3 Prac Questions 4 and 5"
+format: html
+---
+
+### Question 4
+
+Plot the sine curve for x between -2 and 2
+
+```{r}
+rm(list = ls())
+
+library(ggplot2)
+
+x <- seq(-2, 2, length.out = 1000)
+df <- data.frame(x = x, y = sin(x))
+
+ggplot(df, aes(x, y)) +
+  geom_line() +
+  labs(title = "y = sin(x)", x = "x", y = "sin(x)")
+
+```
+
+### Question 5
+
+Generate 1000 values from a t-distribution with 1 degree of freedom.
+
+Construct a QQ-plot with 95% probability bands (envelopes) to check whether the above values come from a standard normal distribution.
+
+```{r}
+rm(list = ls())
+
+x <- sort(rt(1000, df = 1)) # create a vector with sorted 1000 values from t distribution
+
+y <- sort(rnorm(1000)) # create a similar vector using a normal distribution
+
+# plot the two sorted vectors against each other, should be a straight line theoretically
+plot(y, x, pch = 20, cex = 0.4, 
+     xlab = "Standard Normal values",
+     ylab = "t-distribution values")
+
+# simulate 1000 cases of the normal distribution vector 
+simulation <- matrix(0, nrow = 1000, ncol = 1000)
+for (i in 1:1000){
+  simulation[, i] <- sort(rnorm(1000))
+}
+
+# identify the lower and upper 2.5% from the simulation
+lower <- apply(simulation, 1, quantile, probs = 0.025)
+upper <- apply(simulation, 1, quantile, probs = 0.975)
+
+# add them to the plot to create the band
+abline(0,1, col = 'red', lwd = 2)
+lines(y, lower, col = "blue")
+lines(y, upper, col = "blue")
+```
