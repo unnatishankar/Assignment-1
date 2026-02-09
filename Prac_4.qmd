@@ -54,4 +54,20 @@ flights |> filter (carrier == "OO", month == 1) |>
 
 As seen in the tables below, the carrier standard deviations that are 0 have all entries equal to each other. And the carries standard deviation that is NA has only one entry.
 
+### Question 4
+
+```{r}
+dep_del_df <- flights |>  
+  group_by(month, carrier) |>   
+  summarise(     
+    avg_dep_delay = mean(dep_delay, na.rm = TRUE),     
+    .groups = "drop"   
+    ) |>   
+  pivot_wider(     
+    names_from = carrier,     
+    values_from = avg_dep_delay   
+    ) 
+dep_del_df
+```
+
 ### 
